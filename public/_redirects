@@ -1,25 +1,7 @@
-# Static direct access and friendly URLs for Cloudflare Pages & Workers Static Assets
-/mercado-livre            /mercado-livre/index.html            200
-/meus-projetos            /meus-projetos/index.html            200
-/sobre                    /sobre/index.html                    200
-/politica-de-privacidade  /politica-de-privacidade/index.html  200
-/blog                     /blog/index.html                     200
-
-# Blog Articles (explicit rules to avoid Cloudflare strip '.html'/'/index' wildcard loop)
-/blog/como-funciona-a-energia-solar                      /blog/como-funciona-a-energia-solar/index.html                      200
-/blog/energia-solar-para-empresas                        /blog/energia-solar-para-empresas/index.html                        200
-/blog/como-calcular-a-economia-com-paineis-solares       /blog/como-calcular-a-economia-com-paineis-solares/index.html       200
-/blog/mercado-livre-de-energia-vale-a-pena               /blog/mercado-livre-de-energia-vale-a-pena/index.html               200
-/blog/energia-solar-no-circuito-das-aguas-guia-regional  /blog/energia-solar-no-circuito-das-aguas-guia-regional/index.html  200
-
-# Local City Pages
-/energia-solar-socorro           /energia-solar-socorro/index.html           200
-/energia-solar-aguas-de-lindoia  /energia-solar-aguas-de-lindoia/index.html  200
-/energia-solar-lindoia           /energia-solar-lindoia/index.html           200
-/energia-solar-amparo            /energia-solar-amparo/index.html            200
-/energia-solar-campinas          /energia-solar-campinas/index.html          200
-/energia-solar-indaiatuba        /energia-solar-indaiatuba/index.html        200
-
-# Unknown URLs: handled natively by dist/404.html with HTTP 404
-# (Cloudflare Workers via wrangler.jsonc not_found_handling="404-page"; Cloudflare Pages natively)
-
+# Routing, canonical 301 redirects (HTTPS, non-www, no trailing slash),
+# friendly URLs, and 404 responses are handled cleanly by src/worker.ts
+# and wrangler.jsonc (run_worker_first=true, html_handling=drop-trailing-slash,
+# not_found_handling=404-page).
+#
+# Keeping this file free of /index.html rewrite rules avoids Cloudflare's
+# static-asset _redirects infinite-loop validation conflict [code: 100324].

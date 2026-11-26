@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import { NotFoundPage } from "./NotFoundPage";
 import { SEOHead } from "../components/common/SEOHead";
 import { ShimmerText } from "../components/common/ShimmerText";
 import { BlogBreadcrumbs } from "../components/blog/BlogBreadcrumbs";
@@ -82,7 +83,7 @@ export const BlogArticlePage: React.FC = () => {
   }, [slug]);
 
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <NotFoundPage />;
   }
 
   // Related posts from same category or fallback

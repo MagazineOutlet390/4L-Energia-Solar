@@ -35,8 +35,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   jsonLd: propJsonLd
 }) => {
   useEffect(() => {
-    // Detect path or use provided path
-    const currentPath = path || window.location.pathname;
+    // Detect path or use provided path (normalize non-root trailing slashes)
+    const rawPath = path || window.location.pathname;
+    const strippedPath = rawPath.replace(/\/+$/, "");
+    const currentPath = strippedPath === "" ? "/" : strippedPath;
     const defaults = getMetadataForPath(currentPath);
 
     const title = propTitle || defaults.title;

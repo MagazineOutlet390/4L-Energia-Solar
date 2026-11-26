@@ -33,6 +33,7 @@ export interface PageMetadata {
   keywords?: string[];
   changeFreq: "daily" | "weekly" | "monthly";
   priority: number;
+  lastmod?: string;
   jsonLd?: object | object[];
 }
 
@@ -545,6 +546,7 @@ export function getCityPageMetadata(city: CityData): PageMetadata {
     ],
     changeFreq: "weekly",
     priority: 0.9,
+    lastmod: "2026-11-12",
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -615,6 +617,7 @@ export function getBlogPostMetadata(post: BlogPost): PageMetadata {
     keywords: post.tags,
     changeFreq: "weekly",
     priority: 0.8,
+    lastmod: post.updatedAt || post.publishedAt || "2026-11-12",
     jsonLd: {
       "@context": "https://schema.org",
       "@graph": [
@@ -664,7 +667,8 @@ export function getBlogPostMetadata(post: BlogPost): PageMetadata {
  * cidades ou artigos do blog.
  */
 export function getMetadataForPath(currentPath: string): PageMetadata {
-  const normalizedPath = currentPath === "" ? "/" : currentPath;
+  const trimmed = currentPath.replace(/\/+$/, "");
+  const normalizedPath = trimmed === "" ? "/" : trimmed;
 
   if (CORE_PAGES_METADATA[normalizedPath]) {
     return CORE_PAGES_METADATA[normalizedPath];
