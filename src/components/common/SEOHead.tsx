@@ -129,19 +129,36 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     setMetaName("twitter:image", absoluteOgImage);
     setMetaName("twitter:image:alt", ogImageAlt);
 
-    // 7. Dynamic JSON-LD Structured Data
-    const existingScripts = document.querySelectorAll('script[data-schema="dynamic"]');
-    existingScripts.forEach((s) => s.remove());
+    // 7. Dynamic JSON-LD Structured Data (prevent duplicate prerendered + dynamic graphs)
+    const desiredJsonStrings = (
+      Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : []
+    ).map((item) => JSON.stringify(item));
 
-    if (jsonLd && !noindex) {
-      const items = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
-      items.forEach((item) => {
-        const script = document.createElement("script");
-        script.setAttribute("type", "application/ld+json");
-        script.setAttribute("data-schema", "dynamic");
-        script.textContent = JSON.stringify(item);
-        document.head.appendChild(script);
-      });
+    const existingPrerendered = Array.from(
+      document.querySelectorAll('script[type="application/ld+json"][data-schema="prerendered"]')
+    );
+
+    const matchesPrerendered =
+      !noindex &&
+      existingPrerendered.length > 0 &&
+      existingPrerendered.length === desiredJsonStrings.length &&
+      existingPrerendered.every((el, idx) => el.textContent === desiredJsonStrings[idx]);
+
+    if (!matchesPrerendered) {
+      const existingAllManaged = document.querySelectorAll(
+        'script[type="application/ld+json"][data-schema]'
+      );
+      existingAllManaged.forEach((s) => s.remove());
+
+      if (desiredJsonStrings.length > 0 && !noindex) {
+        desiredJsonStrings.forEach((jsonStr) => {
+          const script = document.createElement("script");
+          script.setAttribute("type", "application/ld+json");
+          script.setAttribute("data-schema", "dynamic");
+          script.textContent = jsonStr;
+          document.head.appendChild(script);
+        });
+      }
     }
   }, [
     path,

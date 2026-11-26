@@ -1,11 +1,15 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, Phone, MessageCircle, ShieldCheck, Sun, Star } from "lucide-react";
 import { COMPANY, getWhatsAppLink } from "../../data/company";
 import { BLOG_CATEGORIES } from "../../data/categories";
 
 export const Footer: React.FC = () => {
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState(2026);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-900 pt-16 pb-12">
@@ -46,9 +50,9 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Soluções */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold tracking-wider uppercase text-white">
+            <p className="text-xs font-semibold tracking-wider uppercase text-white">
               Soluções
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/meus-projetos" className="hover:text-white transition-colors">
@@ -66,9 +70,9 @@ export const Footer: React.FC = () => {
                 </Link>
               </li>
               <li>
-                <a href="#calculadora" className="hover:text-white transition-colors">
+                <Link to="/#calculadora" className="hover:text-white transition-colors">
                   Calculadora de Economia
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/meus-projetos" className="hover:text-white transition-colors">
@@ -80,9 +84,9 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Blog & Categorias (Seção 13) */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold tracking-wider uppercase text-white">
+            <p className="text-xs font-semibold tracking-wider uppercase text-white">
               Blog & Conhecimento
-            </h4>
+            </p>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/blog" className="text-amber-400 font-medium hover:text-amber-300 transition-colors">
@@ -104,9 +108,9 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: Áreas Atendidas & Contato */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold tracking-wider uppercase text-white">
+            <p className="text-xs font-semibold tracking-wider uppercase text-white">
               Atendimento & Contato
-            </h4>
+            </p>
             <div className="space-y-2.5 text-sm">
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />

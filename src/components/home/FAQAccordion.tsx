@@ -48,11 +48,15 @@ export const FAQAccordion: React.FC = () => {
                     }`}
                   />
                 </button>
-                {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                    {item.answer}
-                  </div>
-                )}
+                <div
+                  className={
+                    isOpen
+                      ? "px-5 pb-6 sm:px-6 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3"
+                      : "hidden"
+                  }
+                >
+                  {item.answer}
+                </div>
               </div>
             );
           })}

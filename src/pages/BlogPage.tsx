@@ -173,6 +173,7 @@ export const BlogPage: React.FC = () => {
             
             {/* Posts Grid Column */}
             <div className="lg:col-span-8 space-y-8">
+              <h2 className="sr-only">Artigos Técnicos Publicados</h2>
               {filteredPosts.length === 0 ? (
                 <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-4">
                   <p className="text-base font-bold text-slate-800">

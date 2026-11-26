@@ -12,30 +12,35 @@ export const Hero: React.FC = () => {
   ];
 
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
+  const [displayText, setDisplayText] = useState(phrases[0]);
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     const fullText = phrases[currentPhraseIndex];
     const typingSpeed = isDeleting ? 30 : 60;
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
-        setDisplayText(fullText.substring(0, displayText.length + 1));
         if (displayText === fullText) {
-          // Pause before starting deletion
-          setTimeout(() => setIsDeleting(true), 2500);
+          pauseTimer = setTimeout(() => setIsDeleting(true), 2500);
+        } else {
+          setDisplayText(fullText.substring(0, displayText.length + 1));
         }
       } else {
-        setDisplayText(fullText.substring(0, displayText.length - 1));
-        if (displayText === "") {
+        const nextText = fullText.substring(0, displayText.length - 1);
+        setDisplayText(nextText);
+        if (nextText === "") {
           setIsDeleting(false);
           setCurrentPhraseIndex((prev) => (prev + 1) % phrases.length);
         }
       }
     }, typingSpeed);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [displayText, isDeleting, currentPhraseIndex]);
 
   const scrollToCalculator = (e: React.MouseEvent) => {

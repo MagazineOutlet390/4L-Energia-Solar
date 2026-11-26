@@ -82,12 +82,9 @@ export const BlogArticlePage: React.FC = () => {
     return BLOG_POSTS.find((p) => p.slug === slug);
   }, [slug]);
 
-  if (!post) {
-    return <NotFoundPage />;
-  }
-
   // Related posts from same category or fallback
   const relatedPosts = useMemo(() => {
+    if (!post) return [];
     const sameCategory = BLOG_POSTS.filter(
       (p) => p.categorySlug === post.categorySlug && p.slug !== post.slug
     );
@@ -97,6 +94,7 @@ export const BlogArticlePage: React.FC = () => {
 
   // Extract H2 headings for Table of Contents
   const tocHeadings = useMemo(() => {
+    if (!post) return [];
     const lines = post.content.split("\n");
     const headings: string[] = [];
     lines.forEach((line) => {
@@ -106,7 +104,11 @@ export const BlogArticlePage: React.FC = () => {
       }
     });
     return headings;
-  }, [post.content]);
+  }, [post]);
+
+  if (!post) {
+    return <NotFoundPage />;
+  }
 
   // Simple Markdown renderer for headings, lists, links and paragraphs
   const renderContent = (content: string) => {
@@ -319,9 +321,9 @@ export const BlogArticlePage: React.FC = () => {
               {/* Related Articles */}
               {relatedPosts.length > 0 && (
                 <div className="mt-14 pt-10 border-t border-slate-200">
-                  <h3 className="text-xl font-bold mb-6">
+                  <h2 className="text-xl font-bold mb-6">
                     <ShimmerText variant="dark">Artigos Relacionados</ShimmerText>
-                  </h3>
+                  </h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     {relatedPosts.map((rel) => (
                       <BlogCard key={rel.slug} post={rel} />

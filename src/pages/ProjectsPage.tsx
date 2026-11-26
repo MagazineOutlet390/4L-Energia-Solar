@@ -94,6 +94,7 @@ export const ProjectsPage: React.FC = () => {
           </div>
 
           {/* Projects Grid */}
+          <h2 className="sr-only">Galeria de Projetos Fotovoltaicos Realizados</h2>
           <div
             className={`grid grid-cols-1 md:grid-cols-2 ${
               filteredProjects.length === 4 ? "lg:grid-cols-2" : "lg:grid-cols-3"
@@ -298,6 +299,8 @@ export const ProjectsPage: React.FC = () => {
                 <img
                   src={selectedProject.image}
                   alt={selectedProject.imageAlt}
+                  width={800}
+                  height={600}
                   className={`w-full h-full object-cover ${selectedProject.imagePosition || "object-center"}`}
                 />
                 <button

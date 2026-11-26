@@ -16,20 +16,28 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { CityPage } from "./pages/CityPage";
 import { CITIES_DATA } from "./data/cities";
 
-// Scroll to top helper on route change
+// Scroll to top or hash target helper on route change
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace(/^#/, "");
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        targetEl.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   return null;
 }
 
-export default function App() {
+export function AppShell() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <div className="flex flex-col min-h-screen text-slate-900 bg-slate-50 antialiased selection:bg-amber-400 selection:text-slate-950">
         <Header />
@@ -59,6 +67,14 @@ export default function App() {
         <WhatsAppButton />
         <CookieConsent />
       </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
     </BrowserRouter>
   );
 }

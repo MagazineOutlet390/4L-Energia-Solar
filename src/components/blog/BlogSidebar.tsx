@@ -18,12 +18,13 @@ export const BlogSidebar: React.FC<BlogSidebarProps> = ({
 
   return (
     <aside className="space-y-8">
+      <h2 className="sr-only">Recursos Editoriais do Blog</h2>
       {/* Categories Widget */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
+        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100 flex items-center gap-2">
           <Tag className="w-4 h-4 text-blue-600" />
           <span>Categorias Editoriais</span>
-        </h4>
+        </h3>
         <ul className="space-y-2 text-sm">
           {BLOG_CATEGORIES.map((cat) => {
             const isSelected = currentCategory === cat.slug;
@@ -48,9 +49,9 @@ export const BlogSidebar: React.FC<BlogSidebarProps> = ({
 
       {/* Recent Posts Widget */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-        <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
+        <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider mb-4 pb-2 border-b border-slate-100">
           Artigos Recentes
-        </h4>
+        </h3>
         <div className="space-y-4">
           {recentPosts.map((post) => (
             <div key={post.slug} className="group">
@@ -73,9 +74,9 @@ export const BlogSidebar: React.FC<BlogSidebarProps> = ({
         <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block">
           Avaliação Gratuita
         </span>
-        <h4 className="text-lg font-bold leading-snug">
+        <h3 className="text-lg font-bold leading-snug">
           Quanto sua casa ou empresa pode economizar?
-        </h4>
+        </h3>
         <p className="text-xs text-slate-300 leading-relaxed">
           Envie sua conta de energia ou faça uma simulação na calculadora para receber o estudo prévio da 4L Energia Solar.
         </p>

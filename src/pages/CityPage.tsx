@@ -23,13 +23,22 @@ interface CityPageProps {
 }
 
 export const CityPage: React.FC<CityPageProps> = ({ cityData }) => {
-  // Typewriter effect for city phrases
+  // Typewriter effect for city phrases (starts populated for SSG & hydration parity)
   const [currentPhraseIdx, setCurrentPhraseIdx] = useState(0);
-  const [displayText, setDisplayText] = useState("");
+  const [displayText, setDisplayText] = useState(
+    cityData.typewriterPhrases?.[0] ?? ""
+  );
   const [isDeleting, setIsDeleting] = useState(false);
 
   // Accordion open state
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+
+  useEffect(() => {
+    setCurrentPhraseIdx(0);
+    setDisplayText(cityData.typewriterPhrases?.[0] ?? "");
+    setIsDeleting(false);
+    setOpenFaqIdx(0);
+  }, [cityData]);
 
   useEffect(() => {
     const phrases = cityData.typewriterPhrases;
@@ -37,23 +46,29 @@ export const CityPage: React.FC<CityPageProps> = ({ cityData }) => {
 
     const fullText = phrases[currentPhraseIdx];
     const typingSpeed = isDeleting ? 30 : 60;
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
 
     const timer = setTimeout(() => {
       if (!isDeleting) {
-        setDisplayText(fullText.substring(0, displayText.length + 1));
         if (displayText === fullText) {
-          setTimeout(() => setIsDeleting(true), 2500);
+          pauseTimer = setTimeout(() => setIsDeleting(true), 2500);
+        } else {
+          setDisplayText(fullText.substring(0, displayText.length + 1));
         }
       } else {
-        setDisplayText(fullText.substring(0, displayText.length - 1));
-        if (displayText === "") {
+        const nextText = fullText.substring(0, displayText.length - 1);
+        setDisplayText(nextText);
+        if (nextText === "") {
           setIsDeleting(false);
           setCurrentPhraseIdx((prev) => (prev + 1) % phrases.length);
         }
       }
     }, typingSpeed);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [displayText, isDeleting, currentPhraseIdx, cityData]);
 
   return (
@@ -410,11 +425,15 @@ export const CityPage: React.FC<CityPageProps> = ({ cityData }) => {
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3">
-                        {item.answer}
-                      </div>
-                    )}
+                    <div
+                      className={
+                        isOpen
+                          ? "px-5 pb-5 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/60 pt-3"
+                          : "hidden"
+                      }
+                    >
+                      {item.answer}
+                    </div>
                   </div>
                 );
               })}
